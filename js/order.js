@@ -53,7 +53,7 @@
             if (orderStore.value !== subscribedStoreId) listenStoreProducts();
             submitOrder.disabled = ownedStores.length === 0 || isSubmitting;
             if (ownedStores.length === 0) {
-              orderMessage.textContent = "Tài khoản chưa có cửa hàng. Hãy tạo cửa hàng ở mục Sản phẩm trước.";
+              orderMessage.textContent = "Tài khoản chưa có cửa hàng. Hãy tạo cửa hàng ở mục Nhập kho trước.";
             } else {
               orderMessage.textContent = "";
             }
@@ -80,11 +80,13 @@
         orderCodeInput.value = orderCodeInput.value.toUpperCase();
       });
       orderForm.addEventListener("invalid", function () {
+        orderMessage.classList.remove("is-success");
         orderMessage.textContent = "Vui lòng kiểm tra các trường bắt buộc và giá trị số được đánh dấu.";
       }, true);
 
       orderForm.addEventListener("submit", function (event) {
         event.preventDefault();
+        orderMessage.classList.remove("is-success");
         if (!currentUser) {
           orderMessage.textContent = "Vui lòng đăng nhập để tạo đơn hàng.";
           return;
@@ -291,8 +293,11 @@
           });
         }).then(function () {
           resetOrderForm();
-          orderMessage.textContent = "Thanh toán mô phỏng hoàn tất. Đơn hàng đã hoàn thành và cộng " +
-            itemCurrency.format(total) + " đ vào số dư.";
+          const exportedQuantity = items.reduce(function (sum, item) { return sum + item.quantity; }, 0);
+          orderMessage.textContent = "Xuất kho thành công! Đơn " + orderCode + " đã hoàn tất; " +
+            exportedQuantity.toLocaleString("vi-VN") + " sản phẩm đã được trừ kho. Tổng thanh toán: " +
+            itemCurrency.format(total) + " đ.";
+          orderMessage.classList.add("is-success");
         }).catch(function (error) {
           console.error("Không thể lưu đơn hàng:", error);
           if (error.message === "duplicate-order-code") {

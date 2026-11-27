@@ -72,7 +72,7 @@
             updateProductStores();
             if (ownedStores.length === 0) {
               productSubmit.disabled = true;
-              productStatus.textContent = "Tài khoản chưa có cửa hàng để quản lý sản phẩm.";
+              productStatus.textContent = "Tài khoản chưa có cửa hàng để nhập hàng.";
               renderProducts();
               return;
             }
@@ -134,8 +134,13 @@
         });
       });
 
+      productForm.addEventListener("invalid", function () {
+        productStatus.classList.remove("is-success");
+      }, true);
+
       productForm.addEventListener("submit", function (event) {
         event.preventDefault();
+        productStatus.classList.remove("is-success");
         const user = firebase.auth().currentUser;
         if (!user) {
           productStatus.textContent = "Vui lòng đăng nhập để thêm sản phẩm.";
@@ -157,7 +162,7 @@
         }
 
         productSubmit.disabled = true;
-        productStatus.textContent = "Đang lưu sản phẩm...";
+        productStatus.textContent = "Đang nhập hàng vào kho...";
         firebase.firestore().collection("stores").doc(storeId).collection("products").add({
           sku: sku,
           name: name,
@@ -168,7 +173,9 @@
         }).then(function () {
           productForm.reset();
           updateProductStores();
-          productStatus.textContent = "Đã thêm sản phẩm.";
+          productStatus.textContent = "Nhập kho thành công! Đã thêm " + quantity.toLocaleString("vi-VN") +
+            " sản phẩm \"" + name + "\" vào kho.";
+          productStatus.classList.add("is-success");
         }).catch(function (error) {
           console.error("Không thể thêm sản phẩm:", error);
           productStatus.textContent = "Không thể thêm sản phẩm. Hãy kiểm tra quyền truy cập Firestore.";

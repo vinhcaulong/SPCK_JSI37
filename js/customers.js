@@ -1,4 +1,5 @@
 (function () {
+  // Lấy các phần tử giao diện sẽ được cập nhật trong quá trình tải và thao tác dữ liệu.
   const customerStore = document.getElementById("customerStore");
   const customerRows = document.getElementById("customerRows");
   const customerStatus = document.getElementById("customerStatus");
@@ -9,8 +10,11 @@
   const customerSearch = document.getElementById("customerSearch");
   const customerCount = document.getElementById("customerCount");
   const topbarBalance = document.getElementById("topbarBalance");
+
+  // Dữ liệu cửa hàng, khách mua hàng và hồ sơ khách đang được hiển thị.
   let ownedStores = [];
   let buyers = [];
+  // Các cờ này phân biệt trạng thái "đang tải", "tải xong" và "tải lỗi".
   let ordersLoaded = false;
   let ordersLoadError = false;
   let customerProfilesLoaded = false;
@@ -25,6 +29,7 @@
   let unsubscribeCustomerProfiles = null;
   let unsubscribeBalance = null;
 
+  // Chỉ cho phép vào trang khi đã đăng nhập; sau đó bắt đầu nghe dữ liệu Firebase.
   firebase.auth().onAuthStateChanged(function (user) {
     if (!user) {
       window.location.replace("login.html");
@@ -41,6 +46,7 @@
     document.getElementById("sidebarAvatar").textContent = initial;
     document.getElementById("userEmail").textContent = user.email || "";
 
+    // Dọn các listener và dữ liệu cũ trước khi gắn listener cho tài khoản hiện tại.
     if (unsubscribeStores) unsubscribeStores();
     if (unsubscribeOrders) unsubscribeOrders();
     if (unsubscribeCustomerProfiles) unsubscribeCustomerProfiles();
@@ -52,6 +58,7 @@
     customerProfilesById = new Map();
     clearCustomerForm();
 
+    // Theo dõi số dư theo thời gian thực để cập nhật phần đầu trang.
     unsubscribeBalance = firebase.firestore().collection("users").doc(user.uid)
       .onSnapshot(function (snapshot) {
         const balance = snapshot.exists ? Number(snapshot.data().balance || 0) : 0;
@@ -63,6 +70,7 @@
         topbarBalance.textContent = "Không tải được";
       });
 
+    // Chỉ tải cửa hàng do người đang đăng nhập sở hữu.
     unsubscribeStores = firebase.firestore().collection("stores")
       .where("ownerId", "==", user.uid)
       .onSnapshot(function (snapshot) {
@@ -71,10 +79,11 @@
         snapshot.forEach(function (storeSnapshot) {
           ownedStores.push({ id: storeSnapshot.id, data: storeSnapshot.data() });
         });
+        // Giữ lại cửa hàng đang chọn nếu cửa hàng đó vẫn còn trong danh sách.
         updateStoreOptions(previousStoreId);
         if (customerStore.value !== selectedStoreId) listenStoreData();
         if (ownedStores.length === 0) {
-          customerStatus.textContent = "Bạn chưa có cửa hàng. Hãy tạo cửa hàng ở mục Sản phẩm.";
+          customerStatus.textContent = "Bạn chưa có cửa hàng. Hãy tạo cửa hàng ở mục Nhập kho.";
         }
       }, function (error) {
         console.error("Không tải được cửa hàng:", error);
@@ -88,6 +97,8 @@
   customerStore.addEventListener("change", listenStoreData);
   customerSearch.addEventListener("input", renderBuyers);
   customerForm.addEventListener("submit", saveCustomerProfile);
+
+  // Đăng xuất Firebase rồi chuyển người dùng về trang đăng nhập.
   document.getElementById("signOutButton").addEventListener("click", function () {
     firebase.auth().signOut().then(function () {
       window.location.replace("login.html");
@@ -97,6 +108,7 @@
     });
   });
 
+  // Vẽ lại danh sách cửa hàng trong hộp chọn và khôi phục lựa chọn trước đó.
   function updateStoreOptions(previousStoreId) {
     customerStore.replaceChildren();
     ownedStores.forEach(function (store) {
@@ -112,7 +124,9 @@
     if (ownedStores.length > 0) customerStatus.textContent = "";
   }
 
+  // Mỗi cửa hàng có đơn hàng và hồ sơ khách riêng; gọi hàm này khi đổi cửa hàng.
   function listenStoreData() {
+    // Ngừng nghe dữ liệu cửa hàng trước để không trộn dữ liệu giữa hai cửa hàng.
     if (unsubscribeOrders) unsubscribeOrders();
     if (unsubscribeCustomerProfiles) unsubscribeCustomerProfiles();
     selectedStoreId = customerStore.value;
@@ -134,11 +148,15 @@
     customerStatus.textContent = "Đang tải đơn hàng và hồ sơ khách hàng...";
     const listeningStoreId = selectedStoreId;
     const storeRef = firebase.firestore().collection("stores").doc(listeningStoreId);
+
+    // Theo dõi đơn hàng để tạo danh sách những khách đã mua hàng.
     unsubscribeOrders = storeRef.collection("orders").onSnapshot(function (snapshot) {
+      // Bỏ qua phản hồi cũ nếu người dùng đã chuyển sang cửa hàng khác.
       if (selectedStoreId !== listeningStoreId) return;
       const paidOrders = [];
       snapshot.forEach(function (orderSnapshot) {
         const data = orderSnapshot.data();
+        // Chỉ tính đơn đã thanh toán hoặc đã hoàn tất là lần mua hợp lệ.
         if (data.paymentStatus !== "paid" && data.status !== "completed") return;
         paidOrders.push({ id: orderSnapshot.id, data: data });
       });
@@ -191,6 +209,7 @@
     });
   }
 
+  // Gom nhiều đơn của cùng một mã khách thành một dòng khách hàng.
   function aggregateBuyers(paidOrders) {
     const buyersById = new Map();
     paidOrders.forEach(function (order) {
@@ -198,6 +217,7 @@
       if (!customerId) return;
       let buyer = buyersById.get(customerId);
       if (!buyer) {
+        // Tạo thông tin tổng hợp ban đầu; tên/số điện thoại có thể lấy từ đơn cũ.
         buyer = {
           id: customerId,
           nameFromOrder: "",
@@ -213,6 +233,7 @@
       buyer.nameFromOrder = buyer.nameFromOrder || order.data.customerName || "";
       buyer.phoneFromOrder = buyer.phoneFromOrder || order.data.customerPhone || "";
       const purchaseValue = timestampValue(order.data.createdAt);
+      // Giữ lại thời điểm mua gần nhất để sắp xếp khách mới mua lên trước.
       if (purchaseValue >= buyer.lastPurchaseValue) {
         buyer.lastPurchase = order.data.createdAt || null;
         buyer.lastPurchaseValue = purchaseValue;
@@ -225,6 +246,7 @@
     });
   }
 
+  // Hiển thị các trạng thái tải/lỗi, sau đó lọc và dựng bảng khách hàng.
   function renderBuyers(errorMessage) {
     customerRows.replaceChildren();
     customerCount.textContent = buyers.length.toLocaleString("vi-VN");
@@ -245,6 +267,7 @@
       return;
     }
 
+    // Tìm trên cả dữ liệu đơn mua và hồ sơ đã được bổ sung.
     const query = customerSearch.value.trim().toLocaleLowerCase("vi");
     const filteredBuyers = buyers.filter(function (buyer) {
       const profile = customerProfilesById.get(buyer.id);
@@ -277,6 +300,7 @@
       const name = document.createElement("strong");
       const profile = customerProfilesById.get(buyer.id);
       const profileData = profile ? profile.data : {};
+      // Ưu tiên tên trong hồ sơ; nếu chưa có thì dùng tên trong đơn hoặc mã khách.
       name.textContent = profileData.name || profileData.fullName || profileData.customerName ||
         buyer.nameFromOrder || buyer.id;
       const id = document.createElement("small");
@@ -295,6 +319,7 @@
     });
   }
 
+  // Chọn khách trong bảng để mở hồ sơ của khách đó ở biểu mẫu bên cạnh.
   function selectBuyer(buyer) {
     selectedCustomerId = buyer.id;
     customerFormStatus.textContent = "";
@@ -302,6 +327,7 @@
     renderBuyers();
   }
 
+  // Đổ dữ liệu hiện có vào biểu mẫu hoặc đặt biểu mẫu về trạng thái trống.
   function populateCustomerForm() {
     const buyer = buyers.find(function (item) { return item.id === selectedCustomerId; });
     if (!buyer) {
@@ -326,6 +352,7 @@
       " đơn đã mua · Gần nhất " + formatTimestamp(buyer.lastPurchase);
   }
 
+  // Kiểm tra dữ liệu hợp lệ rồi lưu hồ sơ khách vào cửa hàng đang chọn.
   function saveCustomerProfile(event) {
     event.preventDefault();
     if (!currentUser || !selectedStoreId ||
@@ -353,6 +380,7 @@
       return;
     }
     const profile = customerProfilesById.get(selectedCustomerId);
+    // Tái sử dụng document cũ nếu tìm thấy; nếu chưa có thì tạo ID ổn định từ mã khách.
     const profileRef = firebase.firestore().collection("stores").doc(selectedStoreId)
       .collection("customers").doc(profile ? profile.documentId : encodeURIComponent(selectedCustomerId));
     const profileData = {
@@ -365,6 +393,7 @@
     };
     if (!profile) profileData.createdAt = firebase.firestore.FieldValue.serverTimestamp();
 
+    // Khóa thao tác trong lúc lưu để tránh gửi nhiều lần hoặc đổi cửa hàng giữa chừng.
     savingCustomer = true;
     customerStore.disabled = true;
     customerSubmit.disabled = true;
@@ -381,6 +410,7 @@
     });
   }
 
+  // Xóa dữ liệu đang xem và khóa trường nhập khi chưa chọn khách hàng.
   function clearCustomerForm() {
     customerForm.reset();
     customerDetailFields.disabled = true;
@@ -391,12 +421,14 @@
     if (!savingCustomer) customerFormStatus.textContent = "";
   }
 
+  // Lấy tên khách theo cùng thứ tự ưu tiên dùng trong bảng và biểu mẫu.
   function displayBuyerName(buyer) {
     const profile = customerProfilesById.get(buyer.id);
     const data = profile ? profile.data : {};
     return String(data.name || data.fullName || data.customerName || buyer.nameFromOrder || buyer.id);
   }
 
+  // Tạo một hàng thông báo dùng khi bảng chưa có dữ liệu hoặc gặp lỗi.
   function appendEmptyRow(message) {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
@@ -407,6 +439,7 @@
     customerRows.append(row);
   }
 
+  // Cập nhật thông báo tổng quan dựa trên trạng thái tải đơn và hồ sơ khách.
   function updateCustomerStatus() {
     if (!selectedStoreId) return;
     if (ordersLoadError) {
@@ -421,12 +454,14 @@
     }
   }
 
+  // Chuyển Firestore Timestamp hoặc Date thành số mili giây để so sánh/sắp xếp.
   function timestampValue(value) {
     if (value && typeof value.toMillis === "function") return value.toMillis();
     if (value instanceof Date) return value.getTime();
     return 0;
   }
 
+  // Định dạng thời điểm mua gần nhất để hiển thị; trả về thông báo nếu chưa có ngày.
   function formatTimestamp(value) {
     const date = value && typeof value.toDate === "function"
       ? value.toDate()

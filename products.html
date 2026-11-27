@@ -4,9 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f3f6fa" />
+    <script src="js/appearance.js"></script>
     <link rel="stylesheet" href="css/index.css" />
     <link rel="stylesheet" href="css/products.css" />
-    <title>MiniBiz - Sản phẩm</title>
+    <link rel="stylesheet" href="css/appearance.css" />
+    <title>MiniBiz - Nhập kho</title>
   </head>
 
   <body class="dashboard-page">
@@ -25,10 +27,10 @@
             ><span class="nav-icon">⌂</span>Tổng quan</a
           >
           <a class="nav-link is-active" href="products.html" aria-current="page"
-            ><span class="nav-icon">▦</span>Sản phẩm</a
+            ><span class="nav-icon">▦</span>Nhập kho</a
           >
           <a class="nav-link" href="order.html"
-            ><span class="nav-icon">▤</span>Đơn hàng</a
+            ><span class="nav-icon">▤</span>Xuất kho</a
           >
           <a class="nav-link" href="inventory.html"
             ><span class="nav-icon">▣</span>Kho hàng</a
@@ -42,10 +44,13 @@
           <a class="nav-link" href="assistant.html"
             ><span class="nav-icon">✦</span>Trợ lý AI</a
           >
+          <a class="nav-link" href="settings.html"
+            ><span class="nav-icon">⚙</span>Cài đặt</a
+          >
         </nav>
         <div class="sidebar-bottom">
           <a class="nav-link" href="index.html"
-            ><span class="nav-icon">⚙</span>Quay lại tổng quan</a
+            ><span class="nav-icon">⌂</span>Quay lại tổng quan</a
           >
           <div class="sidebar-profile">
             <span class="avatar avatar-small" id="sidebarAvatar"></span>
@@ -74,7 +79,7 @@
               Xin chào, <span id="greetingName">Username</span>!
               <span aria-hidden="true">👋</span>
             </h1>
-            <p class="topbar-date">Quản lý cửa hàng và sản phẩm của bạn.</p>
+            <p class="topbar-date">Thêm mặt hàng mới và số lượng tồn ban đầu vào kho.</p>
           </div>
           <div class="topbar-actions">
             <div class="topbar-balance" aria-live="polite">
@@ -100,14 +105,14 @@
         >
           <div class="section-heading">
             <div>
-              <h2 id="productsTitle">Sản phẩm</h2>
-              <p>Quản lý danh sách sản phẩm của cửa hàng.</p>
+              <h2 id="productsTitle">Nhập kho</h2>
+              <p>Thêm mặt hàng mới vào cửa hàng cùng số lượng tồn ban đầu.</p>
             </div>
           </div>
           <form class="panel store-create-form" id="storeForm">
             <div class="store-create-heading">
               <h3>Tạo cửa hàng</h3>
-              <p>Tạo cửa hàng trước khi thêm sản phẩm.</p>
+              <p>Tạo cửa hàng trước khi nhập hàng.</p>
             </div>
             <div class="store-name-field">
               <label for="storeName">Tên cửa hàng</label>
@@ -132,7 +137,7 @@
           </form>
           <div class="products-layout">
             <form class="panel product-form" id="productForm">
-              <h3>Thêm sản phẩm</h3>
+              <h3>Thêm sản phẩm vào kho</h3>
               <label for="productStore">Cửa hàng</label>
               <select
                 id="productStore"
@@ -178,7 +183,7 @@
                 placeholder="Ví dụ: 100000"
                 required
               />
-              <label for="productQuantity">Số lượng</label>
+              <label for="productQuantity">Số lượng nhập kho</label>
               <input
                 id="productQuantity"
                 name="quantity"
@@ -194,7 +199,7 @@
                 type="submit"
                 disabled
               >
-                Thêm sản phẩm
+                Nhập vào kho
               </button>
               <p
                 class="product-status"
@@ -206,12 +211,12 @@
             <div class="panel product-list-panel">
               <div class="panel-heading">
                 <div>
-                  <h3>Danh sách sản phẩm</h3>
-                  <p>Sản phẩm được lưu và cập nhật trực tiếp từ Firebase.</p>
+                  <h3>Hàng hóa trong kho</h3>
+                  <p>Danh sách mặt hàng và số lượng tồn được cập nhật trực tiếp từ Firebase.</p>
                 </div>
               </div>
               <div class="product-list" id="productList" aria-live="polite">
-                <p class="product-empty">Đang tải sản phẩm...</p>
+                <p class="product-empty">Đang tải hàng hóa...</p>
               </div>
             </div>
           </div>

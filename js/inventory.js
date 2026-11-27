@@ -55,7 +55,7 @@
         updateStoreOptions();
         if (inventoryStore.value !== subscribedStoreId) listenStoreInventory();
         if (ownedStores.length === 0) {
-          inventoryStatus.textContent = "Bạn chưa có cửa hàng. Hãy tạo cửa hàng ở mục Sản phẩm.";
+          inventoryStatus.textContent = "Bạn chưa có cửa hàng. Hãy tạo cửa hàng ở mục Nhập kho.";
         }
       }, function (error) {
         console.error("Không tải được cửa hàng:", error);

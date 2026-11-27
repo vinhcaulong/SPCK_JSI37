@@ -100,6 +100,18 @@
 .order-submit:hover { background: #2464db; }
 .order-submit:disabled { cursor: wait; opacity: .65; }
 .order-status { min-height: 18px; margin: -12px 0 0; color: #64748b; font-size: 12px; }
+.order-status.is-success {
+  min-height: 0;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #b9e3ca;
+  border-radius: 9px;
+  background: #effaf3;
+  color: #17683d;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+}
 @media (max-width: 700px) {
   .order-fields, .order-item { grid-template-columns: minmax(0, 1fr); }
   .order-catalog { grid-template-columns: minmax(0, 1fr); }

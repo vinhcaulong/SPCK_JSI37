@@ -31,6 +31,17 @@
 .product-submit:hover { background: #2464db; }
 .product-submit:disabled, .product-delete:disabled { cursor: wait; opacity: .65; }
 .product-status { min-height: 16px; margin: 0; color: #64748b; font-size: 11px; }
+.product-status.is-success {
+  min-height: 0;
+  padding: 11px 13px;
+  border: 1px solid #b9e3ca;
+  border-radius: 9px;
+  background: #effaf3;
+  color: #17683d;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+}
 .product-list { display: grid; gap: 10px; margin-top: 16px; }
 .product-empty { margin: 0; padding: 22px 10px; color: #8794a7; font-size: 12px; text-align: center; }
 .product-item { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 0; border-top: 1px solid #edf0f5; }

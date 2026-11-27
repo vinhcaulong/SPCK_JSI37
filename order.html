@@ -4,9 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f3f6fa" />
+    <script src="js/appearance.js"></script>
     <link rel="stylesheet" href="css/index.css" />
     <link rel="stylesheet" href="css/order.css" />
-    <title>MiniBiz - Đơn hàng</title>
+    <link rel="stylesheet" href="css/appearance.css" />
+    <title>MiniBiz - Xuất kho</title>
   </head>
   <body class="dashboard-page">
     <div class="dashboard-shell">
@@ -24,10 +26,10 @@
             ><span class="nav-icon">⌂</span>Tổng quan</a
           >
           <a class="nav-link" href="products.html"
-            ><span class="nav-icon">▦</span>Sản phẩm</a
+            ><span class="nav-icon">▦</span>Nhập kho</a
           >
           <a class="nav-link is-active" href="order.html" aria-current="page"
-            ><span class="nav-icon">▤</span>Đơn hàng</a
+            ><span class="nav-icon">▤</span>Xuất kho</a
           >
           <a class="nav-link" href="inventory.html"
             ><span class="nav-icon">▣</span>Kho hàng</a
@@ -41,10 +43,13 @@
           <a class="nav-link" href="assistant.html"
             ><span class="nav-icon">✦</span>Trợ lý AI</a
           >
+          <a class="nav-link" href="settings.html"
+            ><span class="nav-icon">⚙</span>Cài đặt</a
+          >
         </nav>
         <div class="sidebar-bottom">
           <a class="nav-link" href="index.html"
-            ><span class="nav-icon">⚙</span>Quay lại tổng quan</a
+            ><span class="nav-icon">⌂</span>Quay lại tổng quan</a
           >
           <div class="sidebar-profile">
             <span class="avatar avatar-small" id="sidebarAvatar"></span>
@@ -73,7 +78,7 @@
               Xin chào, <span id="greetingName">Username</span>!
               <span aria-hidden="true">👋</span>
             </h1>
-            <p class="topbar-date">Tạo đơn hàng và ghi nhận thanh toán.</p>
+            <p class="topbar-date">Xuất hàng qua đơn bán và ghi nhận thanh toán.</p>
           </div>
           <div class="topbar-actions">
             <div class="topbar-balance" aria-live="polite">
@@ -93,8 +98,8 @@
         >
           <div class="section-heading">
             <div>
-              <h2 id="orderTitle">Tạo đơn hàng</h2>
-              <p>Chọn sản phẩm, nhập thông tin đơn và xác nhận thanh toán.</p>
+              <h2 id="orderTitle">Xuất kho</h2>
+              <p>Chọn sản phẩm cần xuất kho, lập đơn bán và xác nhận thanh toán.</p>
             </div>
           </div>
 
@@ -124,7 +129,7 @@
               <div class="order-items-heading">
                 <div>
                   <h3 id="orderCatalogTitle">Sản phẩm hiện có</h3>
-                  <p>Chọn sản phẩm trong danh sách để thêm vào đơn hàng.</p>
+                  <p>Chọn sản phẩm trong danh sách để thêm vào đơn bán.</p>
                 </div>
               </div>
               <div class="order-catalog" id="orderCatalog" aria-live="polite">
@@ -247,8 +252,8 @@
               </div>
 
               <p class="order-payment-note">
-                Thanh toán mô phỏng: khi xác nhận, đơn sẽ hoàn thành và tổng
-                tiền được cộng vào số dư.
+                Thanh toán mô phỏng: khi xác nhận, đơn hoàn tất, hàng được trừ
+                khỏi kho và tổng tiền được cộng vào số dư.
               </p>
               <div class="order-totals" aria-live="polite">
                 <p>Tạm tính <strong id="subtotalDisplay">0 đ</strong></p>
