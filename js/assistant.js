@@ -1,3 +1,5 @@
+// Mục đích file: Điều khiển giao diện và luồng hội thoại của chatbot.
+
 import { askGemini, resetGeminiChat } from "./gemini.js";
 
 const chatForm = document.getElementById("chatForm");
@@ -14,10 +16,14 @@ let isAuthenticated = false;
 let isSending = false;
 let unsubscribeBalance = null;
 
+// Hàm showStatus: Hiển thị thông báo trạng thái hoặc thay đổi thời gian chờ gửi tin nhắn.
+
 function showStatus(message, isError) {
   assistantStatus.textContent = message;
   assistantStatus.classList.toggle("is-error", Boolean(isError));
 }
+
+// Hàm updateComposer: Bật hoặc tắt nút gửi dựa trên nội dung ô nhập.
 
 function updateComposer() {
   sendButton.disabled = isSending || !isAuthenticated || !chatInput.value.trim();
@@ -27,9 +33,13 @@ function updateComposer() {
   });
 }
 
+// Hàm scrollToLatestMessage: Cuộn khu vực hội thoại xuống tin nhắn mới nhất.
+
 function scrollToLatestMessage() {
   chatMessages.scrollTop = chatMessages.scrollHeight;
 }
+
+// Hàm addMessage: Thêm một tin nhắn người dùng hoặc trợ lý vào giao diện.
 
 function addMessage(role, text, isError) {
   welcomeState.hidden = true;
@@ -61,6 +71,8 @@ function addMessage(role, text, isError) {
   return message;
 }
 
+// Hàm getErrorMessage: Chuyển mã lỗi Firebase hoặc lỗi API thành thông báo thân thiện.
+
 function getErrorMessage(error) {
   const code = String(error && error.code || "").toLowerCase();
   const message = String(error && error.message || "").toLowerCase();
@@ -79,6 +91,8 @@ function getErrorMessage(error) {
   }
   return "Gemini chưa thể trả lời lúc này. Hãy thử lại sau ít phút.";
 }
+
+// Hàm sendMessage: Thực hiện tác vụ sendMessage trong luồng xử lý của trang.
 
 async function sendMessage(question) {
   const trimmedQuestion = question.trim();
@@ -117,6 +131,8 @@ async function sendMessage(question) {
     scrollToLatestMessage();
   }
 }
+
+// Hàm resizeInput: Tự điều chỉnh chiều cao ô nhập theo nội dung.
 
 function resizeInput() {
   chatInput.style.height = "auto";

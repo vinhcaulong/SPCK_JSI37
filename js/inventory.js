@@ -1,3 +1,5 @@
+// Mục đích file: Tải và hiển thị tồn kho cùng nhật ký biến động hàng hóa.
+
 (function () {
   const inventoryStore = document.getElementById("inventoryStore");
   const inventoryStatus = document.getElementById("inventoryStatus");
@@ -74,6 +76,8 @@
     });
   });
 
+  // Hàm updateStoreOptions: Cập nhật danh sách cửa hàng trong các ô chọn.
+
   function updateStoreOptions() {
     const selectedStoreId = inventoryStore.value;
     inventoryStore.replaceChildren();
@@ -88,6 +92,8 @@
     }
     inventoryStore.disabled = ownedStores.length === 0;
   }
+
+  // Hàm listenStoreInventory: Theo dõi tồn kho của cửa hàng đang chọn theo thời gian thực.
 
   function listenStoreInventory() {
     if (unsubscribeProducts) unsubscribeProducts();
@@ -135,6 +141,8 @@
     });
   }
 
+  // Hàm renderInventory: Hiển thị bảng tồn kho và thống kê lượng hàng.
+
   function renderInventory() {
     const exportedByProduct = new Map();
     let totalExported = 0;
@@ -158,6 +166,8 @@
     renderProductRows(exportedByProduct);
     renderLogRows();
   }
+
+  // Hàm renderProductRows: Tạo các hàng bảng tồn kho theo từng sản phẩm.
 
   function renderProductRows(exportedByProduct) {
     inventoryProductsBody.replaceChildren();
@@ -204,6 +214,8 @@
     });
   }
 
+  // Hàm renderLogRows: Tạo các hàng bảng lịch sử biến động kho.
+
   function renderLogRows() {
     inventoryLogsBody.replaceChildren();
     if (!subscribedStoreId || logs.length === 0) {
@@ -234,10 +246,14 @@
     });
   }
 
+  // Hàm renderProductError: Hiển thị thông báo lỗi khi tải dữ liệu kho.
+
   function renderProductError() {
     inventoryProductsBody.replaceChildren();
     appendEmptyRow(inventoryProductsBody, 6, "Không thể tải tồn kho.");
   }
+
+  // Hàm appendEmptyRow: Thêm hàng trống kèm thông báo vào bảng.
 
   function appendEmptyRow(body, columnCount, message) {
     const row = document.createElement("tr");
@@ -249,11 +265,15 @@
     body.append(row);
   }
 
+  // Hàm createCell: Tạo một ô dữ liệu cho bảng.
+
   function createCell(value) {
     const cell = document.createElement("td");
     cell.textContent = value;
     return cell;
   }
+
+  // Hàm formatQuantity: Định dạng số lượng hàng dưới dạng số nguyên.
 
   function formatQuantity(value) {
     const quantity = Number(value);
@@ -262,12 +282,16 @@
       : "—";
   }
 
+  // Hàm formatTimestamp: Chuyển timestamp thành chuỗi ngày giờ dễ đọc.
+
   function formatTimestamp(value) {
     const date = value && typeof value.toDate === "function" ? value.toDate() : null;
     return date
       ? new Intl.DateTimeFormat("vi-VN", { dateStyle: "short", timeStyle: "short" }).format(date)
       : "—";
   }
+
+  // Hàm timestampValue: Lấy giá trị thời gian dạng mili giây từ dữ liệu Firestore.
 
   function timestampValue(value) {
     return value && typeof value.toMillis === "function" ? value.toMillis() : 0;

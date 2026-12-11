@@ -1,3 +1,5 @@
+/* Mục đích file: Định nghĩa kiểu dáng cho giao diện MiniBiz. */
+
 .topbar-balance {
   display: flex;
   align-items: center;

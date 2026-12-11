@@ -1,3 +1,5 @@
+/* Mục đích file: Định nghĩa kiểu dáng cho giao diện MiniBiz. */
+
 .revenue-content { display: grid; gap: 20px; }
 .revenue-content .section-heading { align-items: flex-end; }
 .revenue-period { display: grid; gap: 6px; color: #64748b; font-size: 11px; font-weight: 600; }

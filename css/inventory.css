@@ -1,3 +1,5 @@
+/* Mục đích file: Định nghĩa kiểu dáng cho giao diện MiniBiz. */
+
 .inventory-content { display: grid; gap: 18px; }
 .inventory-content > .section-heading { margin-bottom: 0; }
 .inventory-toolbar {

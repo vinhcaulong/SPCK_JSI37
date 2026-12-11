@@ -1,3 +1,5 @@
+// Mục đích file: Tính doanh thu, lọc đơn hàng và vẽ các báo cáo doanh thu.
+
       const revenueStatus = document.getElementById("revenueStatus");
       const revenuePeriod = document.getElementById("revenuePeriod");
       const revenueTotal = document.getElementById("revenueTotal");
@@ -44,6 +46,8 @@
       });
 
       revenuePeriod.addEventListener("change", renderRevenue);
+
+      // Hàm listenStores: Theo dõi danh sách cửa hàng của người dùng.
 
       function listenStores(uid) {
         if (unsubscribeStores) unsubscribeStores();
@@ -102,6 +106,8 @@
           });
       }
 
+      // Hàm renderRevenue: Tính và hiển thị dữ liệu doanh thu.
+
       function renderRevenue() {
         if (Object.keys(orderLoadErrors).length > 0) {
           revenueTotal.textContent = "—";
@@ -155,6 +161,8 @@
         renderRevenueChart(paidOrders, periodDays || 30, today);
         renderOrdersTable(paidOrders);
       }
+
+      // Hàm renderRevenueChart: Vẽ biểu đồ cột doanh thu theo khoảng thời gian.
 
       function renderRevenueChart(orders, daysCount, today) {
         revenueChart.replaceChildren();
@@ -216,6 +224,8 @@
         revenueChart.append(bars);
       }
 
+      // Hàm renderOrdersTable: Hiển thị bảng chi tiết các đơn hàng.
+
       function renderOrdersTable(orders) {
         revenueOrdersBody.replaceChildren();
         if (orders.length === 0) {
@@ -241,11 +251,15 @@
         });
       }
 
+      // Hàm appendCell: Thêm một ô dữ liệu vào hàng bảng.
+
       function appendCell(row, text) {
         const cell = document.createElement("td");
         cell.textContent = text;
         row.append(cell);
       }
+
+      // Hàm renderRevenueEmpty: Hiển thị thông báo khi báo cáo không có dữ liệu.
 
       function renderRevenueEmpty(message) {
         revenueChart.replaceChildren();
@@ -265,15 +279,21 @@
         revenueOrdersBody.append(row);
       }
 
+      // Hàm orderDate: Chuyển timestamp đơn hàng thành đối tượng ngày.
+
       function orderDate(timestamp) {
         if (timestamp && typeof timestamp.toDate === "function") return timestamp.toDate();
         return timestamp instanceof Date ? timestamp : null;
       }
 
+      // Hàm orderTimestampValue: Lấy mili giây thời gian của đơn hàng.
+
       function orderTimestampValue(timestamp) {
         const date = orderDate(timestamp);
         return date ? date.getTime() : 0;
       }
+
+      // Hàm nextDay: Tính ngày kế tiếp của một đối tượng ngày.
 
       function nextDay(date) {
         const next = new Date(date);
@@ -281,18 +301,26 @@
         return next;
       }
 
+      // Hàm formatOrderDate: Định dạng ngày của đơn hàng.
+
       function formatOrderDate(timestamp) {
         const date = orderDate(timestamp);
         return date ? new Intl.DateTimeFormat("vi-VN", { dateStyle: "short", timeStyle: "short" }).format(date) : "—";
       }
 
+      // Hàm formatShortDate: Định dạng ngày ngắn để dùng trên trục biểu đồ.
+
       function formatShortDate(date) {
         return new Intl.DateTimeFormat("vi-VN", { day: "numeric", month: "long" }).format(date);
       }
 
+      // Hàm formatCurrency: Định dạng số thành chuỗi tiền tệ Việt Nam.
+
       function formatCurrency(amount) {
         return currencyFormat.format(amount);
       }
+
+      // Hàm paymentMethodLabel: Chuyển mã phương thức thanh toán thành nhãn dễ đọc.
 
       function paymentMethodLabel(method) {
         const labels = {

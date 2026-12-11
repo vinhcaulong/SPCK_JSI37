@@ -1,3 +1,5 @@
+// Mục đích file: Quản lý giao diện sáng/tối và chế độ ẩn/hiện số dư.
+
 (function () {
   const root = document.documentElement;
   const themeStorageKey = "minibiz-theme";
@@ -5,6 +7,8 @@
   const balanceMask = "••••••";
   const balanceValues = new WeakMap();
   const maskedBalanceFields = new WeakSet();
+
+  // Hàm applyTheme: Áp dụng chủ đề sáng/tối và lưu lựa chọn của người dùng.
 
   function applyTheme(theme) {
     const activeTheme = theme === "dark" ? "dark" : "light";
@@ -20,6 +24,8 @@
     const themeColor = document.querySelector('meta[name="theme-color"]');
     if (themeColor) themeColor.content = isDark ? "#101722" : "#f3f6fa";
   }
+
+  // Hàm applyBalanceVisibility: Thay đổi trạng thái ẩn/hiện số dư trên giao diện.
 
   function applyBalanceVisibility(isHidden) {
     root.classList.toggle("balance-hidden", isHidden);
@@ -42,6 +48,8 @@
     balanceButton.title = isHidden ? "Hiện số dư" : "Ẩn số dư";
   }
 
+  // Hàm maskBalanceField: Che hoặc bỏ che số dư trong một phần tử.
+
   function maskBalanceField(field) {
     if (maskedBalanceFields.has(field) && field.textContent === balanceMask) return;
     balanceValues.set(field, field.textContent);
@@ -49,6 +57,8 @@
     field.setAttribute("aria-label", "Số dư đang được ẩn");
     field.textContent = balanceMask;
   }
+
+  // Hàm configureThemeButton: Gắn trạng thái và sự kiện cho nút chuyển chủ đề.
 
   function configureThemeButton(themeButton) {
     themeButton.addEventListener("click", function () {
@@ -58,6 +68,8 @@
     });
     applyTheme(root.dataset.theme);
   }
+
+  // Hàm createThemeButton: Tạo nút chuyển chủ đề nếu trang chưa có nút.
 
   function createThemeButton() {
     const themeButton = document.createElement("button");
@@ -76,6 +88,8 @@
 
   root.dataset.theme = localStorage.getItem(themeStorageKey) === "dark" ? "dark" : "light";
   applyBalanceVisibility(localStorage.getItem(balanceStorageKey) === "true");
+
+  // Hàm addAppearanceControls: Khởi tạo các điều khiển giao diện sáng/tối và ẩn số dư.
 
   function addAppearanceControls() {
     const actions = document.querySelector(".topbar-actions");

@@ -1,3 +1,5 @@
+// Mục đích file: Gửi câu hỏi đến API Gemini và nhận văn bản phản hồi để hiển thị.
+
 import { getApp, getApps, initializeApp } from "firebase/app";
 import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "firebase/ai";
@@ -34,6 +36,7 @@ const model = getGenerativeModel(ai, {
 });
 let chatSession = model.startChat();
 
+// Hàm askGemini: Kiểm tra câu hỏi, gửi nội dung đến Gemini AI và trả về văn bản phản hồi.
 export async function askGemini(question) {
   if (typeof question !== "string" || !question.trim()) {
     throw new TypeError("Câu hỏi không được để trống.");
@@ -43,6 +46,7 @@ export async function askGemini(question) {
   return result.response.text();
 }
 
+// Hàm resetGeminiChat: Tạo lại phiên chat Gemini để bắt đầu hội thoại mới.
 export function resetGeminiChat() {
   chatSession = model.startChat();
 }

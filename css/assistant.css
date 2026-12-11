@@ -1,3 +1,5 @@
+/* Mục đích file: Định nghĩa kiểu dáng cho giao diện MiniBiz. */
+
 .assistant-content {
   display: grid;
   gap: 16px;

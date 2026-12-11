@@ -1,3 +1,5 @@
+// Mục đích file: Tổng hợp khách hàng từ đơn hàng và quản lý hồ sơ khách hàng.
+
 (function () {
   // Lấy các phần tử giao diện sẽ được cập nhật trong quá trình tải và thao tác dữ liệu.
   const customerStore = document.getElementById("customerStore");
@@ -109,6 +111,8 @@
   });
 
   // Vẽ lại danh sách cửa hàng trong hộp chọn và khôi phục lựa chọn trước đó.
+  // Hàm updateStoreOptions: Cập nhật danh sách cửa hàng trong các ô chọn.
+
   function updateStoreOptions(previousStoreId) {
     customerStore.replaceChildren();
     ownedStores.forEach(function (store) {
@@ -125,6 +129,8 @@
   }
 
   // Mỗi cửa hàng có đơn hàng và hồ sơ khách riêng; gọi hàm này khi đổi cửa hàng.
+  // Hàm listenStoreData: Thực hiện tác vụ listenStoreData trong luồng xử lý của trang.
+
   function listenStoreData() {
     // Ngừng nghe dữ liệu cửa hàng trước để không trộn dữ liệu giữa hai cửa hàng.
     if (unsubscribeOrders) unsubscribeOrders();
@@ -210,6 +216,8 @@
   }
 
   // Gom nhiều đơn của cùng một mã khách thành một dòng khách hàng.
+  // Hàm aggregateBuyers: Tổng hợp khách hàng từ các đơn đã thanh toán.
+
   function aggregateBuyers(paidOrders) {
     const buyersById = new Map();
     paidOrders.forEach(function (order) {
@@ -247,6 +255,8 @@
   }
 
   // Hiển thị các trạng thái tải/lỗi, sau đó lọc và dựng bảng khách hàng.
+  // Hàm renderBuyers: Hiển thị danh sách khách hàng đã tổng hợp.
+
   function renderBuyers(errorMessage) {
     customerRows.replaceChildren();
     customerCount.textContent = buyers.length.toLocaleString("vi-VN");
@@ -320,6 +330,8 @@
   }
 
   // Chọn khách trong bảng để mở hồ sơ của khách đó ở biểu mẫu bên cạnh.
+  // Hàm selectBuyer: Chọn một khách hàng và nạp dữ liệu vào form.
+
   function selectBuyer(buyer) {
     selectedCustomerId = buyer.id;
     customerFormStatus.textContent = "";
@@ -328,6 +340,8 @@
   }
 
   // Đổ dữ liệu hiện có vào biểu mẫu hoặc đặt biểu mẫu về trạng thái trống.
+  // Hàm populateCustomerForm: Điền thông tin khách hàng đang chọn vào form.
+
   function populateCustomerForm() {
     const buyer = buyers.find(function (item) { return item.id === selectedCustomerId; });
     if (!buyer) {
@@ -353,6 +367,8 @@
   }
 
   // Kiểm tra dữ liệu hợp lệ rồi lưu hồ sơ khách vào cửa hàng đang chọn.
+  // Hàm saveCustomerProfile: Lưu hoặc cập nhật hồ sơ khách hàng.
+
   function saveCustomerProfile(event) {
     event.preventDefault();
     if (!currentUser || !selectedStoreId ||
@@ -411,6 +427,8 @@
   }
 
   // Xóa dữ liệu đang xem và khóa trường nhập khi chưa chọn khách hàng.
+  // Hàm clearCustomerForm: Xóa dữ liệu form khách hàng.
+
   function clearCustomerForm() {
     customerForm.reset();
     customerDetailFields.disabled = true;
@@ -422,6 +440,8 @@
   }
 
   // Lấy tên khách theo cùng thứ tự ưu tiên dùng trong bảng và biểu mẫu.
+  // Hàm displayBuyerName: Trả về tên hiển thị phù hợp của khách hàng.
+
   function displayBuyerName(buyer) {
     const profile = customerProfilesById.get(buyer.id);
     const data = profile ? profile.data : {};
@@ -429,6 +449,8 @@
   }
 
   // Tạo một hàng thông báo dùng khi bảng chưa có dữ liệu hoặc gặp lỗi.
+  // Hàm appendEmptyRow: Thêm hàng trống kèm thông báo vào bảng.
+
   function appendEmptyRow(message) {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
@@ -440,6 +462,8 @@
   }
 
   // Cập nhật thông báo tổng quan dựa trên trạng thái tải đơn và hồ sơ khách.
+  // Hàm updateCustomerStatus: Hiển thị trạng thái thao tác với khách hàng.
+
   function updateCustomerStatus() {
     if (!selectedStoreId) return;
     if (ordersLoadError) {
@@ -455,6 +479,8 @@
   }
 
   // Chuyển Firestore Timestamp hoặc Date thành số mili giây để so sánh/sắp xếp.
+  // Hàm timestampValue: Lấy giá trị thời gian dạng mili giây từ dữ liệu Firestore.
+
   function timestampValue(value) {
     if (value && typeof value.toMillis === "function") return value.toMillis();
     if (value instanceof Date) return value.getTime();
@@ -462,6 +488,8 @@
   }
 
   // Định dạng thời điểm mua gần nhất để hiển thị; trả về thông báo nếu chưa có ngày.
+  // Hàm formatTimestamp: Chuyển timestamp thành chuỗi ngày giờ dễ đọc.
+
   function formatTimestamp(value) {
     const date = value && typeof value.toDate === "function"
       ? value.toDate()

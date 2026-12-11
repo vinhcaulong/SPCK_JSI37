@@ -1,20 +1,25 @@
 <!doctype html>
+<!-- Mục đích file: Trang tạo tài khoản mới và chuyển sang luồng xác thực đăng ký. -->
 <html lang="vi">
   <head>
+    <!-- Phần đầu trang: metadata, tiêu đề và tài nguyên dùng chung. -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f3f6fa" />
+    <!-- Tải thư viện hoặc mã JavaScript xử lý trang. -->
     <script src="js/appearance.js"></script>
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/appearance.css" />
     <title>MiniBiz - Đăng ký</title>
   </head>
   <body data-auth-page="register">
+    <!-- Nội dung chính: các thành phần người dùng tương tác. -->
     <button class="appearance-toggle auth-appearance-toggle" id="themeToggleButton" type="button" aria-label="Bật giao diện tối" title="Bật giao diện tối">
       <span class="theme-icon theme-moon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.2 15.1A8 8 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg></span>
       <span class="theme-icon theme-sun" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></span>
     </button>
     <main>
+      <!-- Khu vực nội dung chính của trang. -->
       <section>
         <div class="brand-heading">
           <h1>MiniBiz</h1>
@@ -29,6 +34,7 @@
         <h2>Đăng ký</h2>
 
         <form class="auth-form" id="loginForm">
+          <!-- Form gửi dữ liệu người dùng. -->
           <label id="authNameField" hidden>
             Tên của bạn
             <input id="authName" name="name" type="text" autocomplete="name" placeholder="Tên bạn" />
@@ -50,10 +56,15 @@
         <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
       </section>
     </main>
+    <!-- Tải thư viện hoặc mã JavaScript xử lý trang. -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <!-- Tải thư viện hoặc mã JavaScript xử lý trang. -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <!-- Tải thư viện hoặc mã JavaScript xử lý trang. -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <!-- Tải thư viện hoặc mã JavaScript xử lý trang. -->
     <script src="js/firebase-config.js"></script>
+    <!-- Tải thư viện hoặc mã JavaScript xử lý trang. -->
     <script src="js/auth.js"></script>
   </body>
 </html>

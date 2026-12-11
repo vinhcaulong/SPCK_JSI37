@@ -1,9 +1,12 @@
 <!doctype html>
+<!-- Mục đích file: Giao diện chatbot MiniBiz trợ lý quản lý kinh doanh. -->
 <html lang="vi">
   <head>
+    <!-- Phần đầu trang: metadata, tiêu đề và tài nguyên dùng chung. -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f3f6fa" />
+    <!-- Tải thư viện hoặc mã JavaScript xử lý trang. -->
     <script src="js/appearance.js"></script>
     <link rel="stylesheet" href="css/index.css" />
     <link rel="stylesheet" href="css/assistant.css" />
@@ -11,6 +14,7 @@
     <title>MiniBiz - Trợ lý AI</title>
   </head>
   <body class="dashboard-page">
+    <!-- Nội dung chính: các thành phần người dùng tương tác. -->
     <div class="dashboard-shell">
       <aside class="sidebar" aria-label="Điều hướng chính">
         <a class="sidebar-brand" href="index.html" aria-label="MiniBiz - Tổng quan">
@@ -38,6 +42,7 @@
       </aside>
 
       <main class="dashboard-main">
+      <!-- Khu vực nội dung chính của trang. -->
         <header class="topbar">
           <div class="topbar-welcome">
             <p class="eyebrow">MINIBIZ AI</p>
@@ -101,6 +106,7 @@
             </div>
 
             <form class="assistant-composer" id="chatForm">
+          <!-- Form gửi dữ liệu người dùng. -->
               <label class="sr-only" for="chatInput">Nhập câu hỏi cho trợ lý AI</label>
               <textarea id="chatInput" name="question" rows="1" maxlength="2000" placeholder="Nhập câu hỏi của bạn..." required></textarea>
               <div class="assistant-composer-footer">
@@ -121,9 +127,13 @@
       </main>
     </div>
 
+    <!-- Tải thư viện hoặc mã JavaScript xử lý trang. -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <!-- Tải thư viện hoặc mã JavaScript xử lý trang. -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <!-- Tải thư viện hoặc mã JavaScript xử lý trang. -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <!-- Tải thư viện hoặc mã JavaScript xử lý trang. -->
     <script src="js/firebase-config.js"></script>
     <script type="module" src="js/assistant.js"></script>
   </body>

@@ -1,3 +1,5 @@
+// Mục đích file: Cấu hình Vite, danh sách trang build và sao chép script JavaScript cổ điển.
+
 import { cpSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";

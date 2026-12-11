@@ -1,3 +1,5 @@
+// Mục đích file: Tải dữ liệu tổng quan, thống kê và biểu đồ cho trang chủ.
+
       const homeStatus = document.getElementById("homeStatus");
       const userEmail = document.getElementById("userEmail");
       const userBalance = document.getElementById("userBalance");
@@ -78,6 +80,8 @@
         });
 
       });
+
+      // Hàm listenProductCount: Theo dõi số lượng sản phẩm và cập nhật thẻ thống kê.
 
       function listenProductCount(uid) {
         if (unsubscribeCountStores) unsubscribeCountStores();
@@ -205,12 +209,16 @@
           });
       }
 
+      // Hàm updateProductCount: Cập nhật số lượng sản phẩm trong giao diện.
+
       function updateProductCount() {
         const total = Object.keys(productCountsByStore).reduce(function (sum, storeId) {
           return sum + productCountsByStore[storeId];
         }, 0);
         productCount.textContent = total.toLocaleString("vi-VN");
       }
+
+      // Hàm renderDashboardStats: Tính và hiển thị các chỉ số tổng quan.
 
       function renderDashboardStats() {
         const orders = [];
@@ -233,6 +241,8 @@
 
         renderRevenueChart(orders, hasOrderLoadErrors);
       }
+
+      // Hàm renderRecentOrders: Hiển thị danh sách đơn hàng mới nhất.
 
       function renderRecentOrders() {
         const recentOrders = [];
@@ -297,6 +307,8 @@
           recentOrdersList.append(row);
         });
       }
+
+      // Hàm renderRevenueChart: Vẽ biểu đồ cột doanh thu theo khoảng thời gian.
 
       function renderRevenueChart(orders, hasOrderLoadErrors) {
         revenueChart.replaceChildren();
@@ -363,6 +375,8 @@
         revenueChart.append(bars);
       }
 
+      // Hàm renderChartEmpty: Hiển thị trạng thái biểu đồ khi không có dữ liệu.
+
       function renderChartEmpty(titleText, messageText) {
         const emptyState = document.createElement("div");
         emptyState.className = "chart-empty";
@@ -377,6 +391,8 @@
         revenueChart.append(emptyState);
       }
 
+      // Hàm isToday: Kiểm tra timestamp có thuộc ngày hiện tại hay không.
+
       function isToday(timestamp) {
         const date = orderDate(timestamp);
         if (!date) return false;
@@ -385,15 +401,21 @@
           date.getDate() === reportToday.getDate();
       }
 
+      // Hàm orderDate: Chuyển timestamp đơn hàng thành đối tượng ngày.
+
       function orderDate(timestamp) {
         if (timestamp && typeof timestamp.toDate === "function") return timestamp.toDate();
         return timestamp instanceof Date ? timestamp : null;
       }
 
+      // Hàm orderTimestampValue: Lấy mili giây thời gian của đơn hàng.
+
       function orderTimestampValue(timestamp) {
         const date = orderDate(timestamp);
         return date ? date.getTime() : 0;
       }
+
+      // Hàm formatOrderTimestamp: Định dạng ngày giờ đơn hàng.
 
       function formatOrderTimestamp(timestamp) {
         const date = orderDate(timestamp);
@@ -401,6 +423,8 @@
           ? new Intl.DateTimeFormat("vi-VN", { dateStyle: "short", timeStyle: "short" }).format(date)
           : "Chưa rõ thời gian";
       }
+
+      // Hàm formatCurrency: Định dạng số thành chuỗi tiền tệ Việt Nam.
 
       function formatCurrency(amount) {
         return new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 }).format(amount);

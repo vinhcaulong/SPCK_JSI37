@@ -1,3 +1,5 @@
+// Mục đích file: Khởi tạo Firebase, truy cập Firestore và xử lý dữ liệu người dùng mẫu.
+
 // 1. KHỞI TẠO FIREBASE
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
@@ -21,6 +23,8 @@ const db = firebase.firestore();
 const provider = new firebase.auth.GoogleAuthProvider();
 
 // Hàm đăng nhập
+// Hàm login: Đăng nhập Google bằng cửa sổ popup và tạo hồ sơ người dùng.
+
 function login() {
   firebase.auth().signInWithPopup(provider)
     .then((result) => {
@@ -38,6 +42,8 @@ function login() {
 }
 
 // Hàm đăng xuất
+// Hàm logout: Đăng xuất Firebase và đặt lại dữ liệu hiển thị.
+
 function logout() {
   firebase.auth().signOut()
     .then(() => {
@@ -52,6 +58,8 @@ function logout() {
 }
 
 // 3. TẠO USER TRONG DATABASE (Firestore)
+// Hàm createUserIfNotExist: Tạo tài liệu người dùng nếu chưa tồn tại rồi bắt đầu theo dõi dữ liệu.
+
 function createUserIfNotExist(user) {
   const ref = db.collection("users").doc(user.uid);
   ref.get().then((doc) => {
@@ -74,6 +82,8 @@ function createUserIfNotExist(user) {
 // Listener realtime
 let unsubscribe = null;
 
+// Hàm listenUser: Theo dõi dữ liệu người dùng theo thời gian thực bằng Firestore snapshot.
+
 function listenUser(uid) {
   const ref = db.collection("users").doc(uid);
   if (unsubscribe) unsubscribe(); // huỷ listener cũ nếu có
@@ -89,6 +99,8 @@ function listenUser(uid) {
 }
 
 // 5. NẠP TIỀN
+// Hàm deposit: Cộng tiền vào số dư người dùng bằng Firestore.
+
 function deposit(uid) {
   const ref = db.collection("users").doc(uid);
 
@@ -156,6 +168,8 @@ firebase.auth().onAuthStateChanged((user) => {
 });
 
 // 7. Nạp tiền
+// Hàm deposit: Cộng tiền vào số dư người dùng bằng Firestore.
+
 function deposit(uid) {
   const user = firebase.auth().currentUser;
   console.log("👉 Bắt đầu nạp tiền cho UID:", uid);
@@ -187,6 +201,8 @@ function deposit(uid) {
 }
 
 // 8. HÀM HIỂN THỊ THÔNG BÁO
+// Hàm setStatus: Hiển thị nội dung trạng thái trong phần tử có id status.
+
 function setStatus(message) {
   const statusElement = document.getElementById("status");
   if (statusElement) statusElement.innerText = message;

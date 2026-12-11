@@ -1,3 +1,5 @@
+// Mục đích file: Điều khiển tạo đơn hàng, giỏ hàng, tính tiền và lưu đơn.
+
       const orderForm = document.getElementById("orderForm");
       const orderStore = document.getElementById("orderStore");
       const orderItems = document.getElementById("orderItems");
@@ -333,6 +335,8 @@
         });
       });
 
+      // Hàm addOrderItem: Thêm hoặc cộng số lượng sản phẩm vào đơn hàng.
+
       function addOrderItem(product) {
         const unitPrice = parseMoneyAmount(product.data.sellingPrice);
         if (!isValidMoneyAmount(unitPrice)) {
@@ -359,12 +363,16 @@
         if (isFirstItem) orderCodeInput.focus();
       }
 
+      // Hàm updateItemRows: Cập nhật danh sách dòng hàng trong form đơn.
+
       function updateItemRows() {
         const rows = orderItems.querySelectorAll(".order-item");
         rows.forEach(function (row, index) {
           row.querySelector("legend").textContent = "Sản phẩm " + (index + 1);
         });
       }
+
+      // Hàm updateStoreOptions: Cập nhật danh sách cửa hàng trong các ô chọn.
 
       function updateStoreOptions() {
         const selectedStoreId = orderStore.value;
@@ -380,6 +388,8 @@
         }
         orderStore.disabled = ownedStores.length === 0;
       }
+
+      // Hàm listenStoreProducts: Theo dõi danh mục sản phẩm của cửa hàng đang chọn.
 
       function listenStoreProducts() {
         const nextStoreId = orderStore.value;
@@ -413,6 +423,8 @@
             orderMessage.textContent = "Không tải được sản phẩm của cửa hàng.";
           });
       }
+
+      // Hàm renderProductCatalog: Hiển thị danh mục sản phẩm để người dùng chọn.
 
       function renderProductCatalog(emptyMessage) {
         orderCatalog.replaceChildren();
@@ -474,10 +486,14 @@
         });
       }
 
+      // Hàm formatProductPrice: Định dạng giá sản phẩm theo đơn vị tiền tệ.
+
       function formatProductPrice(value) {
         const price = parseMoneyAmount(value);
         return isValidMoneyAmount(price) ? itemCurrency.format(price) + " đ" : "Không hợp lệ";
       }
+
+      // Hàm parseMoneyAmount: Chuyển chuỗi tiền tệ thành số.
 
       function parseMoneyAmount(value) {
         if (value === null || value === undefined ||
@@ -485,9 +501,13 @@
         return Number(value);
       }
 
+      // Hàm isValidMoneyAmount: Kiểm tra số tiền có hợp lệ hay không.
+
       function isValidMoneyAmount(value) {
         return Number.isFinite(value) && value >= 0 && value <= Number.MAX_SAFE_INTEGER;
       }
+
+      // Hàm updateTotals: Tính tổng số lượng và tổng tiền của đơn hàng.
 
       function updateTotals() {
         orderCheckout.hidden = orderItems.children.length === 0;
@@ -507,6 +527,8 @@
         document.getElementById("discountDisplay").textContent = itemCurrency.format(discount) + " đ";
         document.getElementById("totalDisplay").textContent = itemCurrency.format(Math.max(0, subtotal - discount)) + " đ";
       }
+
+      // Hàm resetOrderForm: Đặt lại form và giỏ hàng về trạng thái ban đầu.
 
       function resetOrderForm() {
         const selectedStoreId = orderStore.value;

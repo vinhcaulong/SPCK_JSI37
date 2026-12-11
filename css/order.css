@@ -1,3 +1,5 @@
+/* Mục đích file: Định nghĩa kiểu dáng cho giao diện MiniBiz. */
+
 .order-content { max-width: 1080px; }
 .order-form { display: grid; gap: 22px; }
 .order-checkout { display: grid; gap: 18px; }

@@ -1,3 +1,5 @@
+// Mục đích file: Quản lý dữ liệu sản phẩm, cửa hàng và thao tác thêm/sửa/xóa.
+
       const userEmail = document.getElementById("userEmail");
       const productForm = document.getElementById("productForm");
       const productList = document.getElementById("productList");
@@ -184,12 +186,16 @@
         });
       });
 
+      // Hàm createProductMessage: Tạo/hiển thị thông báo liên quan đến thao tác sản phẩm.
+
       function createProductMessage(message) {
         const element = document.createElement("p");
         element.className = "product-empty";
         element.textContent = message;
         return element;
       }
+
+      // Hàm renderProducts: Hiển thị danh sách sản phẩm đã lọc.
 
       function renderProducts() {
         const products = [];
@@ -252,6 +258,8 @@
           productList.append(item);
         });
       }
+
+      // Hàm updateProductStores: Thực hiện tác vụ updateProductStores trong luồng xử lý của trang.
 
       function updateProductStores() {
         const selectedStoreId = productStore.value;

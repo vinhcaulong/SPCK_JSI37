@@ -1,3 +1,5 @@
+// Mục đích file: Xử lý cập nhật cài đặt cửa hàng, tài khoản và đăng xuất.
+
       const profileForm = document.getElementById("profileForm");
       const emailForm = document.getElementById("emailForm");
       const passwordForm = document.getElementById("passwordForm");
@@ -194,6 +196,8 @@
           });
       });
 
+      // Hàm reauthenticate: Xác thực lại người dùng trước khi đổi thông tin nhạy cảm.
+
       function reauthenticate(user, password) {
         const passwordProvider = usesPasswordProvider(user);
         if (passwordProvider) {
@@ -214,11 +218,15 @@
         return Promise.reject({ code: "unsupported-reauthentication" });
       }
 
+      // Hàm usesPasswordProvider: Kiểm tra tài khoản có dùng đăng nhập bằng mật khẩu hay không.
+
       function usesPasswordProvider(user) {
         return user.providerData.some(function (provider) {
           return provider.providerId === "password";
         });
       }
+
+      // Hàm authErrorMessage: Chuyển lỗi xác thực tài khoản thành nội dung dễ hiểu.
 
       function authErrorMessage(error) {
         const messages = {
@@ -244,11 +252,15 @@
           : "Không thể cập nhật tài khoản. Vui lòng thử lại.");
       }
 
+      // Hàm setStatus: Hiển thị nội dung trạng thái trong phần tử có id status.
+
       function setStatus(element, message, type) {
         element.textContent = message;
         element.classList.toggle("is-success", type === "success");
         element.classList.toggle("is-error", type === "error");
       }
+
+      // Hàm signOut: Đăng xuất tài khoản và chuyển về trang đăng nhập.
 
       function signOut() {
         document.getElementById("settingsSignOutButton").disabled = true;

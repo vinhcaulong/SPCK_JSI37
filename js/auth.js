@@ -1,3 +1,5 @@
+// Mục đích file: Xử lý đăng ký, đăng nhập, đăng xuất và lưu hồ sơ người dùng bằng Firebase.
+
 document.addEventListener("DOMContentLoaded", function () {
   const form = document.getElementById("loginForm");
   if (!form) return;
@@ -12,9 +14,13 @@ document.addEventListener("DOMContentLoaded", function () {
   const submitButton = document.getElementById("authSubmit");
   let redirectingToHome = false;
 
+  // Hàm showStatus: Hiển thị thông báo trạng thái hoặc thay đổi thời gian chờ gửi tin nhắn.
+
   function showStatus(message) {
     if (status) status.textContent = message;
   }
+
+  // Hàm getErrorMessage: Chuyển mã lỗi Firebase hoặc lỗi API thành thông báo thân thiện.
 
   function getErrorMessage(error) {
     const errorMessages = {
@@ -33,6 +39,8 @@ document.addEventListener("DOMContentLoaded", function () {
     return errorMessages[error.code] || "Đã xảy ra lỗi. Vui lòng thử lại.";
   }
 
+  // Hàm saveUser: Lưu hoặc cập nhật hồ sơ người dùng trong bộ sưu tập users trên Firestore.
+
   function saveUser(user) {
     const userRef = firebase.firestore().collection("users").doc(user.uid);
     return userRef.get().then(function (snapshot) {
@@ -42,6 +50,8 @@ document.addEventListener("DOMContentLoaded", function () {
       return userRef.set(userData, { merge: true });
     });
   }
+
+  // Hàm completeAuthentication: Hoàn tất đăng nhập, lưu hồ sơ và chuyển người dùng đến trang chủ.
 
   function completeAuthentication(user) {
     if (redirectingToHome) return Promise.resolve();
@@ -53,6 +63,8 @@ document.addEventListener("DOMContentLoaded", function () {
     window.location.replace(new URL("index.html", window.location.href).href);
     return Promise.resolve();
   }
+
+  // Hàm handleError: Hiển thị lỗi xác thực và bật lại nút gửi.
 
   function handleError(error) {
     showStatus(getErrorMessage(error));
