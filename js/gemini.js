@@ -4,6 +4,16 @@ import { getApp, getApps, initializeApp } from "firebase/app";
 import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "firebase/ai";
 
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
+
+const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+if (isLocal) self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+
+initializeAppCheck(firebaseApp, {
+  provider: new ReCaptchaEnterpriseProvider("DÁN_SITE_KEY_VÀO_ĐÂY"),
+  isTokenAutoRefreshEnabled: true,
+});
+
 const firebaseConfig = {
   apiKey: "AIzaSyAXHRrolJt_9c498867NYDtN3KDxU6IrVM",
   authDomain: "minibiz-aa482.firebaseapp.com",

@@ -8,6 +8,7 @@ const root = resolve(process.cwd());
 const pages = [
   "assistant",
   "customers",
+  "dashboard",
   "index",
   "inventory",
   "login",

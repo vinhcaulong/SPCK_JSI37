@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded", function () {
       console.error("Không lưu được hồ sơ Firestore:", error);
     });
     showStatus("Thành công. Đang chuyển đến MiniBiz...");
-    window.location.replace(new URL("index.html", window.location.href).href);
+    window.location.replace(new URL("dashboard.html", window.location.href).href);
     return Promise.resolve();
   }
 

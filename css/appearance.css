@@ -126,7 +126,8 @@
 
 :root[data-theme="dark"] .nav-link { color: #a6b3c5; }
 :root[data-theme="dark"] .nav-link:hover { background: #202d3e; color: #8db4ff; }
-:root[data-theme="dark"] .nav-link.is-active { background: #3478f6; color: #fff; }
+:root[data-theme="dark"] .nav-link.is-active { border-color: #2a4262; background: #20334d; color: #9dc0ff; }
+:root[data-theme="dark"] .nav-link.is-active .nav-icon { background: #2a4262; }
 :root[data-theme="dark"] .sidebar-profile,
 :root[data-theme="dark"] .topbar { border-color: #2b3747; }
 :root[data-theme="dark"] .topbar-balance { border-color: #34445a; background: #202d3e; color: #a6b3c5; }

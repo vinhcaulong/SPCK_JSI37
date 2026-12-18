@@ -1,17 +1,6 @@
 {
-  "dependencies": {
-    "firebase": "^13.4.0"
-  },
-  "allowScripts": {
-    "@firebase/util@1.15.3": true,
-    "protobufjs@7.6.6": true
-  },
-  "devDependencies": {
-    "vite": "^8.4.1"  
-  },
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build"
+  "hosting": {
+    "public": "dist",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"]
   }
-
 }

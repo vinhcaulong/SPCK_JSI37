@@ -35,7 +35,7 @@ function login() {
       setStatus("✅ Đăng nhập thành công");
       createUserIfNotExist(user);
       if (document.getElementById("authPage")) {
-        window.location.href = "index.html";
+        window.location.href = "dashboard.html";
       }
     })
     .catch((err) => setStatus("❌ Lỗi đăng nhập: " + err.message));

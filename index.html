@@ -1,221 +1,151 @@
 <!doctype html>
-<!-- Mục đích file: Màn hình tổng quan hiển thị số liệu, biểu đồ và các hoạt động gần đây. -->
 <html lang="vi">
   <head>
-    <!-- Phần đầu trang: metadata, tiêu đề và tài nguyên dùng chung. -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f3f6fa" />
-    <!-- Tải thư viện hoặc mã JavaScript xử lý trang. -->
+    <meta name="theme-color" content="#f5f8fc" />
+    <meta
+      name="description"
+      content="Tìm hiểu MiniBiz — nền tảng hỗ trợ quản lý kho, đơn hàng, khách hàng và doanh thu."
+    />
     <script src="js/appearance.js"></script>
-    <link rel="stylesheet" href="css/index.css" />
+    <link rel="stylesheet" href="css/about.css" />
     <link rel="stylesheet" href="css/appearance.css" />
-    <title>MiniBiz - Tổng quan</title>
+    <title>MiniBiz - Giới thiệu</title>
   </head>
-  <body class="dashboard-page">
-    <!-- Nội dung chính: các thành phần người dùng tương tác. -->
-    <div class="dashboard-shell">
-      <aside class="sidebar" aria-label="Điều hướng chính">
-        <a
-          class="sidebar-brand"
-          href="index.html"
-          aria-label="MiniBiz - Tổng quan"
+  <body class="about-page">
+    <header class="about-header">
+      <a class="about-brand" href="index.html" aria-label="MiniBiz - Trang chủ">
+        <span class="about-brand-mark">M</span>
+        <span>Mini<span>Biz</span></span>
+      </a>
+      <nav class="about-nav" aria-label="Điều hướng">
+        <a href="#features">Tính năng</a>
+        <a href="#about">Về MiniBiz</a>
+      </nav>
+      <div class="about-header-actions">
+        <button
+          class="icon-button appearance-toggle"
+          id="themeToggleButton"
+          type="button"
+          aria-label="Bật giao diện tối"
+          title="Bật giao diện tối"
         >
-          <span class="brand-mark">M</span><span>Mini<span>Biz</span></span>
-        </a>
-        <p class="sidebar-caption">MENU</p>
-        <nav class="sidebar-nav">
-          <a class="nav-link is-active" href="index.html" aria-current="page"
-            ><span class="nav-icon">⌂</span>Tổng quan</a
-          >
-          <a class="nav-link" href="products.html"
-            ><span class="nav-icon">▦</span>Nhập kho</a
-          >
-          <a class="nav-link" href="order.html"
-            ><span class="nav-icon">▤</span>Xuất kho</a
-          >
-          <a class="nav-link" href="inventory.html"
-            ><span class="nav-icon">▣</span>Kho hàng</a
-          >
-          <a class="nav-link" href="customers.html"
-            ><span class="nav-icon">♙</span>Khách hàng</a
-          >
-          <a class="nav-link" href="revenue.html"
-            ><span class="nav-icon">↗</span>Doanh thu</a
-          >
-          <a class="nav-link" href="assistant.html"
-            ><span class="nav-icon">✦</span>Trợ lý AI</a
-          >
-          <a class="nav-link" href="settings.html"
-            ><span class="nav-icon">⚙</span>Cài đặt</a
-          >
-        </nav>
-        <div class="sidebar-bottom">
-          <div class="sidebar-profile">
-            <span class="avatar avatar-small" id="sidebarAvatar"></span>
-            <span class="profile-copy"
-              ><strong id="sidebarName">Username</strong
-              ><small>Quản trị viên</small></span
-            >
-            <button
-              class="icon-button signout-icon"
-              id="signOutButton"
-              type="button"
-              aria-label="Đăng xuất"
-              title="Đăng xuất"
-            >
-              ↪
-            </button>
+          <span class="theme-icon theme-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20.2 15.1A8 8 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg>
+          </span>
+          <span class="theme-icon theme-sun" aria-hidden="true" hidden>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+          </span>
+        </button>
+        <a class="about-login" href="login.html">Đăng nhập</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="about-hero" aria-labelledby="heroTitle">
+        <div class="about-hero-copy">
+          <p class="about-eyebrow"><span></span> QUẢN LÝ KINH DOANH, NHẸ NHÀNG HƠN</p>
+          <h1 id="heroTitle">Mọi thứ bạn cần.<br /><span>Trong một nơi.</span></h1>
+          <p class="about-hero-description">
+            MiniBiz giúp bạn theo dõi hàng hóa, đơn hàng, khách hàng và doanh thu
+            trên một nền tảng gọn gàng, dễ sử dụng.
+          </p>
+          <div class="about-hero-actions">
+            <a class="about-button about-button-primary" href="register.html">
+              Bắt đầu sử dụng <span aria-hidden="true">→</span>
+            </a>
+            <a class="about-button about-button-secondary" href="#features">Khám phá tính năng</a>
           </div>
+          <p class="about-trust-note"><span aria-hidden="true">✓</span> Dễ bắt đầu · Rõ ràng mỗi ngày</p>
         </div>
-      </aside>
 
-      <main class="dashboard-main">
-      <!-- Khu vực nội dung chính của trang. -->
-        <header class="topbar">
-          <div class="topbar-welcome">
-            <p class="eyebrow">BẢNG ĐIỀU KHIỂN</p>
-            <h1>
-              Xin chào, <span id="greetingName">Username</span>!
-              <span aria-hidden="true">👋</span>
-            </h1>
-            <p class="topbar-date" id="currentDate"></p>
-          </div>
-          <div class="topbar-actions">
-            <button
-              class="icon-button notification-button"
-              id="notificationButton"
-              type="button"
-              aria-label="Thông báo"
-            >
-              <span aria-hidden="true">♧</span><i></i>
-            </button>
-            <div class="topbar-balance" aria-live="polite">
-              <span>Số dư</span><strong id="topbarBalance">Đang tải...</strong>
+        <div class="about-preview" aria-label="Minh họa bảng điều khiển MiniBiz">
+          <div class="preview-glow"></div>
+          <div class="preview-window">
+            <div class="preview-top">
+              <div class="preview-brand"><span class="preview-mark">M</span> Mini<span>Biz</span></div>
+              <span class="preview-user"><i></i> Không gian kinh doanh</span>
             </div>
-            <button
-              class="account-button"
-              id="accountButton"
-              type="button"
-              aria-label="Tài khoản"
-            >
-              <span class="avatar" id="topAvatar">V</span>
-              <span class="account-copy"
-                ><strong id="topName">Vinh</strong
-                ><small id="userEmail">Đang tải...</small></span
-              >
-              <span class="account-chevron" aria-hidden="true">⌄</span>
-            </button>
-          </div>
-        </header>
-
-        <section
-          class="dashboard-content"
-          id="overview"
-          aria-labelledby="overviewTitle"
-        >
-          <div class="section-heading">
-            <div>
-              <h2 id="overviewTitle">Tổng quan</h2>
-              <p>Theo dõi nhanh tình hình kinh doanh của bạn.</p>
+            <div class="preview-content">
+              <div class="preview-title">
+                <div><small>TỔNG QUAN</small><strong>Chào buổi sáng 👋</strong></div>
+                <span class="preview-date">7 ngày qua⌄</span>
+              </div>
+              <div class="preview-metrics">
+                <div><span>Doanh thu</span><strong>12,8 tr</strong><small class="metric-up">↗ Hoạt động ổn định</small></div>
+                <div><span>Đơn hàng</span><strong>128</strong><small>Trong tuần này</small></div>
+                <div><span>Sản phẩm</span><strong>64</strong><small>Đang quản lý</small></div>
+              </div>
+              <div class="preview-chart">
+                <div class="preview-chart-heading"><strong>Hoạt động kinh doanh</strong><span>7 ngày</span></div>
+                <div class="chart-bars" aria-hidden="true">
+                  <i style="--bar-height: 36%"></i><i style="--bar-height: 58%"></i>
+                  <i style="--bar-height: 45%"></i><i style="--bar-height: 76%"></i>
+                  <i style="--bar-height: 53%"></i><i style="--bar-height: 88%"></i>
+                  <i style="--bar-height: 68%"></i>
+                </div>
+                <div class="chart-days" aria-hidden="true"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
+              </div>
             </div>
-            <button class="date-filter" type="button">
-              <span aria-hidden="true">▦</span> 7 ngày qua
-              <span aria-hidden="true">⌄</span>
-            </button>
           </div>
+          <div class="preview-note"><span>✓</span><div><strong>Gọn trong tầm tay</strong><small>Theo dõi cửa hàng dễ dàng</small></div></div>
+        </div>
+      </section>
 
-          <div class="stats-grid">
-            <article class="stat-card">
-              <div class="stat-card-top">
-                <span>Doanh thu hôm nay</span
-                ><span class="stat-icon blue">↗</span>
-              </div>
-              <strong class="stat-value" id="todayRevenue">—</strong
-              ><span class="stat-note">Đơn đã thanh toán hôm nay</span>
-            </article>
-            <article class="stat-card">
-              <div class="stat-card-top">
-                <span>Đơn hàng (7 ngày)</span
-                ><span class="stat-icon violet">▤</span>
-              </div>
-              <strong class="stat-value" id="weeklyOrderCount">—</strong
-              ><span class="stat-note">Tất cả trạng thái đơn hàng</span>
-            </article>
-            <article class="stat-card">
-              <div class="stat-card-top">
-                <span>Sản phẩm</span><span class="stat-icon orange">▦</span>
-              </div>
-              <strong class="stat-value" id="productCount">0</strong
-              ><span class="stat-note">Sản phẩm trong cửa hàng</span>
-            </article>
-            <article class="stat-card">
-              <div class="stat-card-top">
-                <span>Số dư tài khoản</span
-                ><span class="stat-icon green">₫</span>
-              </div>
-              <strong class="stat-value"
-                ><span id="userBalance">0</span><small> đ</small></strong
-              ><span class="stat-note">Số dư MiniBiz của bạn</span>
-            </article>
-          </div>
+      <section class="about-features" id="features" aria-labelledby="featuresTitle">
+        <div class="about-section-heading">
+          <p class="about-eyebrow">MỘT NỀN TẢNG, NHIỀU TIỆN ÍCH</p>
+          <h2 id="featuresTitle">Tập trung vào điều quan trọng</h2>
+          <p>Các công cụ thiết yếu được sắp xếp để bạn làm việc nhanh và nắm rõ tình hình.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon feature-blue" aria-hidden="true">▦</span>
+            <h3>Kho hàng rõ ràng</h3>
+            <p>Quản lý danh mục, cập nhật số lượng và nắm tình trạng hàng hóa ở một nơi.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon feature-purple" aria-hidden="true">↗</span>
+            <h3>Đơn hàng & doanh thu</h3>
+            <p>Theo dõi luồng nhập, xuất và xem lại các con số kinh doanh trực quan.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon feature-green" aria-hidden="true">♙</span>
+            <h3>Khách hàng thân thiết</h3>
+            <p>Lưu thông tin khách hàng và lịch sử mua hàng để chăm sóc thuận tiện hơn.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon feature-orange" aria-hidden="true">✦</span>
+            <h3>Trợ lý AI</h3>
+            <p>Đặt câu hỏi và nhận hỗ trợ khi bạn cần thêm góc nhìn trong quá trình quản lý.</p>
+          </article>
+        </div>
+      </section>
 
-          <div class="dashboard-panels">
-            <article class="panel revenue-panel" id="revenue">
-              <div class="panel-heading">
-                <div>
-                  <h3>Doanh thu</h3>
-                  <p>Doanh thu đơn đã thanh toán trong 7 ngày qua.</p>
-                </div>
-                <span class="panel-menu" aria-hidden="true">•••</span>
-              </div>
-              <div
-                class="revenue-chart-container"
-                id="revenueChart"
-                aria-live="polite"
-              >
-                <div class="chart-empty">
-                  <div class="empty-chart-icon">↗</div>
-                  <strong>Đang tải doanh thu</strong>
-                </div>
-              </div>
-            </article>
-            <article class="panel orders-panel" id="orders">
-              <div class="panel-heading">
-                <div>
-                  <h3>Đơn hàng gần đây</h3>
-                  <p>Các đơn hàng mới nhất của cửa hàng.</p>
-                </div>
-                <a class="panel-link" href="#orders">Xem tất cả</a>
-              </div>
-              <div class="recent-order-list" id="recentOrdersList" aria-live="polite">
-                <div class="empty-orders">
-                  <span class="empty-orders-icon">▤</span
-                  ><strong>Chưa có đơn hàng</strong
-                  ><span>Đơn hàng mới sẽ xuất hiện tại đây.</span>
-                </div>
-              </div>
-            </article>
-          </div>
-          <p
-            class="dashboard-status"
-            id="homeStatus"
-            role="status"
-            aria-live="polite"
-          ></p>
-        </section>
-      </main>
-    </div>
+      <section class="about-story" id="about" aria-labelledby="aboutTitle">
+        <div class="story-symbol" aria-hidden="true"><span>M</span><i></i><i></i><i></i></div>
+        <div class="story-copy">
+          <p class="about-eyebrow">VỀ MINIBIZ</p>
+          <h2 id="aboutTitle">Đơn giản hóa việc quản lý mỗi ngày</h2>
+          <p>
+            MiniBiz được xây dựng để giúp chủ cửa hàng có cái nhìn tổng quan
+            hơn về hoạt động kinh doanh mà không phải xoay xở với nhiều công cụ
+            rời rạc. Từ kho hàng đến khách hàng, mọi thao tác đều hướng đến sự
+            dễ hiểu và thuận tiện.
+          </p>
+          <a class="story-link" href="register.html">Cùng MiniBiz bắt đầu <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </main>
 
-    <!-- Tải thư viện hoặc mã JavaScript xử lý trang. -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <!-- Tải thư viện hoặc mã JavaScript xử lý trang. -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-    <!-- Tải thư viện hoặc mã JavaScript xử lý trang. -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-    <!-- Tải thư viện hoặc mã JavaScript xử lý trang. -->
-    <script src="js/firebase-config.js"></script>
-    <!-- Tải thư viện hoặc mã JavaScript xử lý trang. -->
-    <script src="js/index.js"></script>
+    <footer class="about-footer">
+      <a class="about-brand" href="index.html">
+        <span class="about-brand-mark">M</span>
+        <span>Mini<span>Biz</span></span>
+      </a>
+      <p>Nền tảng quản lý kinh doanh gọn gàng, dễ sử dụng.</p>
+      <a href="login.html">Đăng nhập tài khoản <span aria-hidden="true">→</span></a>
+    </footer>
   </body>
 </html>
